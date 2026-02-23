@@ -1,0 +1,59 @@
+<!--
+  login.html - Login page for travel agents.
+  This template is used by Django's built-in LoginView.
+  Django automatically looks for templates in 'registration/login.html'.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Login - TravelCRM{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow mt-5">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4">
+                    <i class="bi bi-airplane-engines text-primary"></i>
+                    <br>TravelCRM Login
+                </h2>
+
+                <!-- Login form -->
+                <form method="post">
+                    <!-- CSRF token is required by Django for security -->
+                    {% csrf_token %}
+
+                    <!-- Show form errors if any -->
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> Invalid username or password.
+                    </div>
+                    {% endif %}
+
+                    <!-- Username field -->
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Username</label>
+                        <input type="text" name="username" id="id_username" class="form-control"
+                            placeholder="Enter your username" required autofocus>
+                    </div>
+
+                    <!-- Password field -->
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label">Password</label>
+                        <input type="password" name="password" id="id_password" class="form-control"
+                            placeholder="Enter your password" required>
+                    </div>
+
+                    <!-- Login button -->
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <p class="text-center mt-3 text-muted">
+            <small>Use the credentials provided by your admin.</small>
+        </p>
+    </div>
+</div>
+{% endblock %}

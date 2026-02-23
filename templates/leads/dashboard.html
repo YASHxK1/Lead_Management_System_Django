@@ -1,0 +1,97 @@
+<!--
+  dashboard.html - Dashboard page showing lead statistics.
+  Displays total leads and counts by status.
+-->
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - TravelCRM{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4"><i class="bi bi-speedometer2"></i> Dashboard</h1>
+
+<!-- Statistics Cards Row -->
+<div class="row mb-4">
+    <!-- Total Leads Card -->
+    <div class="col-md-4 col-lg-2 mb-3">
+        <div class="card text-white bg-primary shadow-sm h-100">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ total_leads }}</h3>
+                <p class="card-text">Total Leads</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status-wise Cards -->
+    {% for status, count in status_counts.items %}
+    <div class="col-md-4 col-lg-2 mb-3">
+        <div class="card shadow-sm h-100
+            {% if status == 'New' %}border-info
+            {% elif status == 'Contacted' %}border-warning
+            {% elif status == 'Quoted' %}border-secondary
+            {% elif status == 'Booked' %}border-success
+            {% elif status == 'Lost' %}border-danger
+            {% endif %}
+        ">
+            <div class="card-body text-center">
+                <h3 class="card-title">{{ count }}</h3>
+                <p class="card-text">{{ status }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Recent Leads Table -->
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Leads</h5>
+    </div>
+    <div class="card-body">
+        {% if recent_leads %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Destination</th>
+                        <th>Status</th>
+                        <th>Travel Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lead in recent_leads %}
+                    <tr>
+                        <td>{{ lead.name }}</td>
+                        <td>{{ lead.destination }}</td>
+                        <td>
+                            <!-- Color-coded status badge -->
+                            <span class="badge
+                                {% if lead.status == 'New' %}bg-info
+                                {% elif lead.status == 'Contacted' %}bg-warning text-dark
+                                {% elif lead.status == 'Quoted' %}bg-secondary
+                                {% elif lead.status == 'Booked' %}bg-success
+                                {% elif lead.status == 'Lost' %}bg-danger
+                                {% endif %}">
+                                {{ lead.status }}
+                            </span>
+                        </td>
+                        <td>{{ lead.travel_date }}</td>
+                        <td>
+                            <a href="{% url 'lead_detail' lead.pk %}" class="btn btn-sm btn-outline-primary">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center">No leads yet. Start by adding a new lead!</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

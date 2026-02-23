@@ -1,0 +1,127 @@
+<!--
+  lead_list.html - Shows all leads in a table with filter options.
+  This is the main page for viewing and filtering leads.
+-->
+{% extends 'base.html' %}
+
+{% block title %}All Leads - TravelCRM{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-list-ul"></i> All Leads</h1>
+    <a href="{% url 'lead_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Add New Lead
+    </a>
+</div>
+
+<!-- Filter Section -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0"><i class="bi bi-funnel"></i> Filter Leads</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <!-- Status Filter -->
+            <div class="col-md-4">
+                <label class="form-label">Status</label>
+                {{ filter_form.status }}
+            </div>
+
+            <!-- Travel Date Filter -->
+            <div class="col-md-4">
+                <label class="form-label">Travel Date</label>
+                {{ filter_form.travel_date }}
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary me-2">
+                    <i class="bi bi-search"></i> Filter
+                </button>
+                <a href="{% url 'lead_list' %}" class="btn btn-outline-secondary">
+                    <i class="bi bi-x-circle"></i> Clear
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Leads Table -->
+<div class="card shadow-sm">
+    <div class="card-body">
+        {% if leads %}
+        <div class="table-responsive">
+            <table class="table table-hover table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Destination</th>
+                        <th>Budget (₹)</th>
+                        <th>Travel Date</th>
+                        <th>Status</th>
+                        <th>Agent</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lead in leads %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ lead.name }}</strong></td>
+                        <td>{{ lead.destination }}</td>
+                        <td>₹{{ lead.budget }}</td>
+                        <td>{{ lead.travel_date }}</td>
+                        <td>
+                            <!-- Color-coded status badge -->
+                            <span class="badge
+                                {% if lead.status == 'New' %}bg-info
+                                {% elif lead.status == 'Contacted' %}bg-warning text-dark
+                                {% elif lead.status == 'Quoted' %}bg-secondary
+                                {% elif lead.status == 'Booked' %}bg-success
+                                {% elif lead.status == 'Lost' %}bg-danger
+                                {% endif %}">
+                                {{ lead.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if lead.assigned_agent %}
+                            {{ lead.assigned_agent.username }}
+                            {% else %}
+                            <span class="text-muted">Unassigned</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <!-- Action buttons -->
+                            <a href="{% url 'lead_detail' lead.pk %}" class="btn btn-sm btn-outline-primary"
+                                title="View">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{% url 'lead_update' lead.pk %}" class="btn btn-sm btn-outline-warning"
+                                title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{% url 'lead_delete' lead.pk %}" class="btn btn-sm btn-outline-danger"
+                                title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <p class="text-muted mt-3">No leads found. Try adjusting your filters or add a new lead.</p>
+            <a href="{% url 'lead_create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Add Your First Lead
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

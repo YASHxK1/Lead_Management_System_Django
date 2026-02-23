@@ -1,0 +1,64 @@
+/*
+  style.css - Custom styles for the Lead Management System.
+  We keep this minimal since Bootstrap handles most of the styling.
+  These are just small tweaks and additions.
+*/
+
+/* Make the body take full height and push footer to bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Main container should grow to push footer down */
+.container.mt-4 {
+    flex: 1;
+}
+
+/* Card hover effect - adds a subtle lift when hovering over cards */
+.card {
+    transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Style the status badges to be slightly larger */
+.badge {
+    font-size: 0.85em;
+    padding: 5px 10px;
+}
+
+/* Make table rows clickable-looking */
+.table-hover tbody tr:hover {
+    cursor: default;
+}
+
+/* Footer styling */
+.footer {
+    margin-top: auto;
+}
+
+/* Login card extra styling */
+.card.shadow.mt-5 {
+    border: none;
+    border-radius: 10px;
+}
+
+/* Dashboard stat cards */
+.card h3 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Smooth page transitions */
+.container {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
